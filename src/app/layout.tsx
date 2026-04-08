@@ -14,8 +14,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Botify.AI - Architecting Autonomy",
+  metadataBase: new URL('https://botify.ai'),
+  title: {
+    default: "Botify.AI - Automating Your Business",
+    template: "%s | Botify.AI"
+  },
   description: "Replacing manual friction with autonomous workflows. A boutique digital agency catering to high-end aesthetic design and autonomous AI logic.",
+  keywords: ["AI Automation", "Web Development", "Custom Chatbots", "Workflow Automation", "Next.js Development", "OpenAI Integrations", "Industrial Intelligence", "Zapier Logic"],
+  openGraph: {
+    title: "Botify.AI - Architecting Autonomy",
+    description: "Replacing manual friction with autonomous workflows. A boutique digital agency catering to high-end aesthetic design and autonomous AI logic.",
+    url: 'https://botify.ai',
+    siteName: 'Botify.AI',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Botify.AI',
+    description: 'Replacing manual friction with autonomous workflows.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({

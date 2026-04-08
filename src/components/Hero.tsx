@@ -1,8 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export function Hero() {
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById("command-center");
+    if (element) {
+      const navHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <section id="home" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden w-full px-6">
       {/* Subtle emerald radial glow */}
@@ -29,10 +44,14 @@ export function Hero() {
           We help businesses save time and scale by automating repetitive tasks with custom AI solutions. A boutique digital agency combining beautiful design with powerful AI.
         </p>
 
-        <button className="px-8 py-4 rounded-lg botify-border bg-[#0D1111]/80 hover:bg-white/5 text-white font-mono tracking-wide transition-all duration-300 backdrop-blur-md relative overflow-hidden group">
+        <Link 
+          href="/#command-center" 
+          onClick={handleScrollTo}
+          className="px-8 py-4 rounded-lg botify-border bg-[#0D1111]/80 hover:bg-white/5 text-white font-mono tracking-wide transition-all duration-300 backdrop-blur-md relative overflow-hidden group"
+        >
           <span className="relative z-10 uppercase text-sm font-semibold tracking-widest">Start_Project</span>
           <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#00FF9D] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-        </button>
+        </Link>
       </motion.div>
     </section>
   );
